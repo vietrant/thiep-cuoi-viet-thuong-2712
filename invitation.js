@@ -12,7 +12,7 @@ function createPanel(id, file) {
     const hint = document.createElement("link");
     hint.rel = "preload";
     hint.as = "image";
-    hint.href = id + "30.webp";
+    hint.href = id + "light.webp";
     document.head.append(hint);
   } else {
     media.muted = true;
@@ -65,7 +65,7 @@ cover.addEventListener("click", () => {
   cover.disabled = true;
   if (imageMode) {
     intro.addEventListener("load", () => setTimeout(unlockScroll, 4000), { once: true });
-    intro.src = "intro30.webp";
+    intro.src = "introlight.webp";
   } else {
     intro.play().catch(unlockScroll);
   }
@@ -91,7 +91,7 @@ retry.textContent = "Phát video";
 function playSecond() {
   if (inside.hidden) return;
   if (imageMode) {
-    if (!second.src) second.src = "second30.webp";
+    if (!second.src) second.src = "secondlight.webp";
     return;
   }
   if (!second.paused) return;
