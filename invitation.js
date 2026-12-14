@@ -6,15 +6,19 @@ const music = document.querySelector("#music");
 const musicToggle = document.querySelector("#music-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function playVideo(video) {
-  video.muted = true;
-  video.play().catch(() => {
-    video.parentElement.querySelector(".continue").hidden = false;
-  });
+let layoutWidth;
+function sizeInvitation() {
+  const width = document.documentElement.clientWidth;
+  if (width === layoutWidth) return;
+  layoutWidth = width;
+  document.documentElement.style.setProperty("--height", window.innerHeight + "px");
 }
-
+sizeInvitation();
+window.addEventListener("resize", sizeInvitation);
 function unlockScroll() {
+  if (!inside.hidden) return;
   inside.hidden = false;
+  playSecond();
   document.body.classList.remove("sealed");
   intro.removeEventListener("timeupdate", unlockAtFourthSecond);
 }
@@ -48,25 +52,25 @@ musicToggle.addEventListener("click", () => {
 });
 
 const secondPage = document.querySelector("#page-two");
-const secondObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting || entry.intersectionRatio < .6 || inside.hidden) return;
-  secondObserver.disconnect();
-  playVideo(second);
-}, { threshold: .6 });
-secondObserver.observe(secondPage);
-
-{
-  const video = second;
-  const next = video.parentElement.querySelector(".continue");
-  video.addEventListener("ended", () => { next.hidden = false; }, { once: true });
-  video.addEventListener("error", () => { next.hidden = false; }, { once: true });
-  next.addEventListener("click", () => {
-    document.getElementById(next.dataset.next).scrollIntoView({
-      behavior: reducedMotion.matches ? "instant" : "smooth"
-    });
-  });
+const retry = secondPage.querySelector(".continue");
+retry.textContent = "Phát video";
+function playSecond() {
+  if (inside.hidden || !second.paused) return;
+  second.muted = true;
+  second.play().catch(() => { retry.hidden = false; });
 }
-
+second.addEventListener("playing", () => { retry.hidden = true; });
+retry.addEventListener("click", () => {
+  if (second.error) second.load();
+  playSecond();
+});
+const observer = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) playSecond();
+});
+observer.observe(secondPage);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && secondPage.getBoundingClientRect().top < innerHeight) playSecond();
+});
 const weddingTime = Date.parse("2026-12-27T16:00:00+07:00");
 const clockFields = document.querySelectorAll("[data-clock]");
 function updateCountdown() {

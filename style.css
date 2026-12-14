@@ -27,7 +27,7 @@
 html { overscroll-behavior-x: none; }
 body { margin: 0; }
 body.sealed { overflow: hidden; touch-action: none; background: #710c15; }
-body.sealed .slide { min-height: var(--height); }
+#page-two .video-card { background: center / cover url("second.jpg"); }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid #e3c18b; outline-offset: -4px; }
 
