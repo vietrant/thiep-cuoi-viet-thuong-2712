@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-snap-type: y proximity; overscroll-behavior-x: none; }
+html { scroll-snap-type: y mandatory; overscroll-behavior-x: none; }
 body { margin: 0; }
 body.sealed { overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -35,6 +35,7 @@ button:focus-visible { outline: 2px solid #e3c18b; outline-offset: -4px; }
   place-items: center;
   min-height: var(--height);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .card {
