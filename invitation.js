@@ -13,14 +13,26 @@ function playVideo(video) {
   });
 }
 
+function unlockScroll() {
+  inside.hidden = false;
+  document.body.classList.remove("sealed");
+  intro.removeEventListener("timeupdate", unlockAtFourthSecond);
+}
+
+function unlockAtFourthSecond() {
+  if (intro.currentTime >= 4) unlockScroll();
+}
+
+intro.addEventListener("timeupdate", unlockAtFourthSecond);
+intro.addEventListener("ended", unlockScroll, { once: true });
+intro.addEventListener("error", unlockScroll, { once: true });
+
 cover.addEventListener("click", () => {
   cover.classList.add("opening");
   cover.disabled = true;
-  playVideo(intro);
+  intro.play().catch(unlockScroll);
   music.play().catch(() => {});
   musicToggle.hidden = false;
-  inside.hidden = false;
-  document.body.classList.remove("sealed");
   setTimeout(() => { cover.hidden = true; }, reducedMotion.matches ? 20 : 1000);
 }, { once: true });
 
@@ -43,7 +55,8 @@ const secondObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: .6 });
 secondObserver.observe(secondPage);
 
-for (const video of [intro, second]) {
+{
+  const video = second;
   const next = video.parentElement.querySelector(".continue");
   video.addEventListener("ended", () => { next.hidden = false; }, { once: true });
   video.addEventListener("error", () => { next.hidden = false; }, { once: true });
