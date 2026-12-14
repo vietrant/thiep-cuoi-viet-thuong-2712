@@ -59,6 +59,38 @@ cover.addEventListener("click", () => {
   setTimeout(() => { cover.hidden = true; }, reducedMotion.matches ? 20 : 1000);
 }, { once: true });
 
+const ovalCover = document.querySelector("#oval-cover");
+if (new URLSearchParams(location.search).get("cover") === "oval") {
+  cover.hidden = true;
+  ovalCover.hidden = false;
+  let start = null;
+  ovalCover.addEventListener("pointerdown", event => {
+    start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    ovalCover.setPointerCapture(event.pointerId);
+  });
+  ovalCover.addEventListener("pointermove", event => {
+    if (start?.id !== event.pointerId) return;
+    const distance = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+    ovalCover.style.setProperty("--reveal", Math.min(distance / 100, 1));
+  });
+  ovalCover.addEventListener("pointerup", event => {
+    if (start?.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 28) ovalCover.click();
+    start = null;
+    ovalCover.style.removeProperty("--reveal");
+  });
+  ovalCover.addEventListener("pointercancel", () => {
+    start = null;
+    ovalCover.style.removeProperty("--reveal");
+  });
+  ovalCover.addEventListener("click", () => {
+    cover.click();
+    ovalCover.classList.add("oval-opening");
+    ovalCover.disabled = true;
+    setTimeout(() => { ovalCover.hidden = true; }, reducedMotion.matches ? 0 : 420);
+  }, { once: true });
+}
+
 for (const eventName of ["play", "pause", "error"]) {
   music.addEventListener(eventName, () => {
     musicToggle.setAttribute("aria-pressed", String(!music.paused && !music.error));

@@ -172,3 +172,64 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .panel, .opening .open-label { transition-duration: 1ms; }
 }
+
+.oval-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8cqw;
+  width: 100%;
+  padding: 8cqw 5cqw;
+  border: 0;
+  color: #705234;
+  background: repeating-linear-gradient(120deg, #fbf7ed 0 2px, #fcf8ef 2px 4px);
+  touch-action: none;
+  transition: opacity .42s ease;
+}
+.oval-heading {
+  font-family: Ecatherina, Georgia, serif;
+  font-size: 14cqw;
+  line-height: 1.1;
+}
+.oval-heading i { font-size: .7em; }
+.oval-frame {
+  position: relative;
+  display: block;
+  width: 62cqw;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 3cqw double #b4945d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #7a5b31, 0 2cqw 5cqw #503b2b40;
+  background: #e5d3b5;
+}
+.oval-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.oval-glass {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(125deg, #fff7d25c, #472d2b66);
+  opacity: calc(1 - var(--reveal, 0));
+}
+.oval-glass span {
+  padding: .55em .8em;
+  border-radius: 2em;
+  color: white;
+  background: #33271bcf;
+  font-family: system-ui, sans-serif;
+  font-size: 3.15cqw;
+}
+.oval-date { font: 5cqw Georgia, serif; letter-spacing: .16em; }
+.oval-opening { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .oval-cover { transition: none; }
+}
