@@ -1,7 +1,36 @@
 const cover = document.querySelector("#cover");
 const inside = document.querySelector("#inside");
-const intro = document.querySelector("#intro");
-const second = document.querySelector("#second");
+const imageMode = /zalo/i.test(navigator.userAgent) || new URLSearchParams(location.search).has("zalo");
+
+function createPanel(id, file) {
+  const slot = document.getElementById(id);
+  const media = document.createElement(imageMode ? "img" : "video");
+  media.id = id;
+  media.setAttribute("aria-label", slot.getAttribute("aria-label"));
+  if (imageMode) {
+    media.className = "backdrop";
+    const hint = document.createElement("link");
+    hint.rel = "preload";
+    hint.as = "image";
+    hint.href = id + ".webp";
+    document.head.append(hint);
+  } else {
+    media.muted = true;
+    media.defaultMuted = true;
+    media.playsInline = true;
+    media.setAttribute("webkit-playsinline", "");
+    media.disablePictureInPicture = true;
+    media.disableRemotePlayback = true;
+    media.preload = "auto";
+    media.loop = id === "second";
+    if (media.loop) media.poster = "second.jpg";
+    media.src = file;
+  }
+  slot.replaceWith(media);
+  return media;
+}
+const intro = createPanel("intro", "1.mp4");
+const second = createPanel("second", "2.mp4");
 const music = document.querySelector("#music");
 const musicToggle = document.querySelector("#music-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,7 +63,12 @@ intro.addEventListener("error", unlockScroll, { once: true });
 cover.addEventListener("click", () => {
   cover.classList.add("opening");
   cover.disabled = true;
-  intro.play().catch(unlockScroll);
+  if (imageMode) {
+    intro.addEventListener("load", () => setTimeout(unlockScroll, 4000), { once: true });
+    intro.src = "intro.webp";
+  } else {
+    intro.play().catch(unlockScroll);
+  }
   music.play().catch(() => {});
   musicToggle.hidden = false;
   setTimeout(() => { cover.hidden = true; }, reducedMotion.matches ? 20 : 1000);
@@ -55,7 +89,12 @@ const secondPage = document.querySelector("#page-two");
 const retry = secondPage.querySelector(".continue");
 retry.textContent = "Phát video";
 function playSecond() {
-  if (inside.hidden || !second.paused) return;
+  if (inside.hidden) return;
+  if (imageMode) {
+    if (!second.src) second.src = "second.webp";
+    return;
+  }
+  if (!second.paused) return;
   second.muted = true;
   second.play().catch(() => { retry.hidden = false; });
 }

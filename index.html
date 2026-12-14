@@ -9,13 +9,13 @@
   <link rel="preload" as="image" href="second.jpg">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css?v=7">
-  <script src="invitation.js?v=7" defer></script>
+  <script src="invitation.js?v=8" defer></script>
 </head>
 <body class="sealed">
   <main>
     <section class="slide" aria-label="Bìa thiệp">
       <div class="card video-card">
-        <video id="intro" src="1.mp4" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture disableremoteplayback aria-label="Video mở thiệp"></video>
+        <span id="intro" aria-label="Video mở thiệp"></span>
         <button id="cover" class="cover" type="button" aria-label="Mở thiệp">
           <img class="panel panel-left" src="d2.webp" alt="" fetchpriority="high">
           <img class="panel panel-right" src="d1.webp" alt="" fetchpriority="high">
@@ -27,7 +27,7 @@
     <div id="inside" hidden>
       <section class="slide" id="page-two" aria-label="Video thứ hai">
         <div class="card video-card">
-          <video id="second" src="2.mp4" loop playsinline webkit-playsinline muted preload="auto" poster="second.jpg" disablepictureinpicture disableremoteplayback aria-label="Video trang hai"></video>
+          <span id="second" aria-label="Video trang hai"></span>
           <button class="continue" type="button" data-next="story" hidden>Xem tiếp</button>
         </div>
       </section>
