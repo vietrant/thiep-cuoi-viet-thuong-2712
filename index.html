@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#52151c">
+  <meta name="description" content="Thiệp cưới Việt &amp; Thương · 27.12.2026">
+  <title>Việt &amp; Thương — Thiệp cưới</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="invitation.js" defer></script>
+</head>
+<body class="sealed">
+  <main>
+    <section class="slide" aria-label="Bìa thiệp">
+      <div class="card video-card">
+        <video id="intro" src="1.mp4" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture disableremoteplayback aria-label="Video mở thiệp"></video>
+        <button class="continue" type="button" data-next="page-two" hidden>Xem tiếp</button>
+        <button id="cover" class="cover" type="button" aria-label="Mở thiệp">
+          <img class="panel panel-left" src="d2.webp" alt="" fetchpriority="high">
+          <img class="panel panel-right" src="d1.webp" alt="" fetchpriority="high">
+          <span class="open-label">Chạm để mở thiệp</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="inside" hidden>
+      <section class="slide" id="page-two" aria-label="Video thứ hai">
+        <div class="card video-card">
+          <video id="second" src="2.mp4" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture disableremoteplayback aria-label="Video trang hai"></video>
+          <button class="continue" type="button" data-next="story" hidden>Xem tiếp</button>
+        </div>
+      </section>
+
+      <section class="slide" id="story" aria-label="Câu chuyện của chúng mình">
+        <div class="card">
+          <img class="backdrop" src="3.webp" alt="">
+          <p class="story-copy">Một số cuộc gặp gỡ<br>
+có vẻ như chỉ là sự trùng hợp ngẫu nhiên,<br>
+nhưng chúng lại trở thành một trong<br>
+những phần ý nghĩa nhất<br>
+trong hành trình của chúng ta.<br>
+Cùng nhau, chúng ta đã chia sẻ<br>
+những ngày tháng bình dị,<br>
+những khoảnh khắc vui vẻ,<br>
+dần dần viết nên câu chuyện của riêng mình</p>
+        </div>
+      </section>
+
+      <section class="slide" id="countdown-page" aria-labelledby="countdown-title">
+        <div class="card">
+          <img class="backdrop" src="4.webp" alt="">
+          <div class="countdown-content">
+            <img class="wedding-photo" src="anh-ngang.webp" alt="Ảnh cưới Việt và Thương">
+            <h1 id="countdown-title">The countdown is on!</h1>
+            <div id="countdown" class="countdown" role="timer" aria-label="Đếm ngược đến 16 giờ ngày 27 tháng 12 năm 2026, giờ Việt Nam">
+              <div><b data-clock>00</b><span>Days</span></div>
+              <i aria-hidden="true">:</i>
+              <div><b data-clock>00</b><span>Hours</span></div>
+              <i aria-hidden="true">:</i>
+              <div><b data-clock>00</b><span>Minutes</span></div>
+              <i aria-hidden="true">:</i>
+              <div><b data-clock>00</b><span>Seconds</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <audio id="music" src="mbg.mp3" preload="auto" loop></audio>
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Nhạc nền" aria-pressed="false" title="Nhạc nền" hidden>
+    <span aria-hidden="true">♫</span>
+  </button>
+</body>
+</html>
